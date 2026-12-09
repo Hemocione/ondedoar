@@ -28,8 +28,6 @@ export interface HemocioneIdPointResponse {
 async function getHemocioneIdsPoints(after?: string): Promise<HemocioneIdPoint[] | undefined> {
   const config = useRuntimeConfig()
   try {
-    console.log(`${config.hemocioneId.apiUrl}/points/onde-doar/sync`)
-    console.log('x-secret:', config.hemocioneId.backOfficeSecret)
     console.log('after:', after)
     const hemocioneIdPoints = await $fetch(`${config.hemocioneId.apiUrl}/points/onde-doar/sync`, {
       method: 'POST',
